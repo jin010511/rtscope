@@ -57,8 +57,15 @@ def width(text: str) -> int:
     return total
 
 
+def visible(text: str) -> str:
+    """Drop SGR escape sequences so widths are measured on what is printed."""
+    import re
+
+    return re.sub(r"\033\[[0-9;]*m", "", text)
+
+
 def pad(text: str, size: int, align: str = "l") -> str:
-    gap = max(0, size - width(text))
+    gap = max(0, size - width(visible(text)))
     if align == "r":
         return " " * gap + text
     if align == "c":
@@ -84,7 +91,7 @@ def table(
     for row in rows:
         assert len(row) == len(headers), f"row width {len(row)} != {len(headers)}"
         for i, cell in enumerate(row):
-            widths[i] = max(widths[i], width(cell))
+            widths[i] = max(widths[i], width(visible(cell)))
 
     def rule(left: str, mid: str, right: str) -> str:
         return left + mid.join("─" * (w + 2) for w in widths) + right

@@ -694,6 +694,14 @@ int main(int argc, char **argv)
         }
     }
 
+    /* Settle the RT status before the metadata header goes out, so the report
+     * can tell a real-time run from a best-effort one. */
+    for (i = 0; i < (unsigned)periodic; i++) {
+        if (ctx[i].priority_ok == 0) {
+            rt_ok = 0;
+        }
+    }
+
     csv = (strcmp(csv_path, "-") == 0) ? stdout : fopen(csv_path, "w");
     if (csv == NULL) {
         fprintf(stderr, "%s: cannot open %s: %s\n", argv[0], csv_path,
@@ -706,14 +714,12 @@ int main(int argc, char **argv)
     fprintf(csv, "# backend=%s\n", rt_platform_name());
     fprintf(csv, "# cpu_count=%d\n", rt_cpu_count());
     fprintf(csv, "# jobs_per_task=%u\n", jobs);
+    fprintf(csv, "# rt_priority=%s\n", rt_ok ? "true" : "false");
     fprintf(csv,
             "task,seq,release_ns,start_ns,end_ns,response_ns,dispatch_ns,"
             "deadline_ns,miss\n");
     for (i = 0; i < (unsigned)periodic; i++) {
         unsigned k;
-        if (ctx[i].priority_ok == 0) {
-            rt_ok = 0;
-        }
         for (k = 0; k < ctx[i].produced; k++) {
             const rt_sample *s = &ctx[i].samples[k];
             fprintf(csv, "%s,%u,%llu,%llu,%llu,%lld,%lld,%llu,%d\n",

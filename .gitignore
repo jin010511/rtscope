@@ -25,3 +25,6 @@ rtscope-harness*
 .DS_Store
 .vscode/
 .idea/
+
+# demo video lives outside the repo (17 MB binary)
+rtscope-demo.mp4
