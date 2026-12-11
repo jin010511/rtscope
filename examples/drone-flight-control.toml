@@ -4,6 +4,11 @@
 # (the rate a quadcopter's inner loop actually runs at), a 100 Hz position
 # loop, a 50 Hz telemetry publisher and a best-effort logger that must never
 # disturb the control loops.
+#
+# Run this one on the target. On a shared or virtualised host the scheduler can
+# stall a thread for milliseconds, which is longer than these deadlines; the
+# analysis here is exact, the host is not real-time. Use
+# examples/host-baseline.toml to exercise the loop on a laptop.
 
 [system]
 name = "drone-flight-control"

@@ -111,8 +111,7 @@ compile and run the generated code.
 ## Suggested "try it" block for the description (optional)
 
 ```
-git clone https://github.com/jin010511/rtscope
-cd rtscope && python3 -m pip install -e ".[dev]"
+git clone https://github.com/jin010511/rtscope && cd rtscope
 python3 -m rtscope analyze examples/drone-flight-control.toml
 python3 -m rtscope run examples/host-baseline.toml   # host dry run, no QNX needed
 ```
