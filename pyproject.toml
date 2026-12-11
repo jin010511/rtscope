@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rtscope"
+version = "0.1.0"
+description = "Predict, generate and measure QNX 8.0 real-time task sets"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "JIN GYU KIM" }]
+keywords = ["qnx", "real-time", "scheduling", "response-time-analysis", "robotics"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: C",
+    "Topic :: Software Development :: Embedded Systems",
+    "Topic :: System :: Operating System Kernels",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+rtscope = "rtscope.cli:main"
+
+[project.urls]
+Source = "https://github.com/jin010511/rtscope"
+Issues = "https://github.com/jin010511/rtscope/issues"
+
+[tool.setuptools]
+packages = ["rtscope"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+filterwarnings = ["error::DeprecationWarning:rtscope.*"]

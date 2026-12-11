@@ -1,0 +1,31 @@
+# RTScope example: an overloaded set.
+#
+# Two 1 ms tasks whose WCETs add up to more than the period they share. No
+# priority order and no single core can meet these deadlines; RTScope says so
+# instead of producing a project that would quietly miss them.
+#
+#   rtscope analyze examples/overload.toml     # exit code 1
+
+[system]
+name = "overloaded-control"
+target = "qemu-aarch64le"
+assignment = "auto"
+max_priority = 63
+
+[[task]]
+name = "attitude"
+period_ms = 1
+wcet_us = 620
+deadline_ms = 1
+
+[[task]]
+name = "mixer"
+period_ms = 1
+wcet_us = 520
+deadline_ms = 1
+
+[[task]]
+name = "telemetry"
+period_ms = 20
+wcet_us = 1200
+deadline_ms = 20

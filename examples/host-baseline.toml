@@ -1,0 +1,44 @@
+# RTScope example: a set that survives a shared, non-real-time host.
+#
+# Same shape as the drone example, ten times slower, so the whole loop can be
+# demonstrated — and run in CI — on an ordinary laptop or container where the
+# host scheduler can stall a thread for milliseconds. The 500 Hz drone set is
+# what you run on QNX; this is what you run before you have the target.
+#
+#   rtscope run examples/host-baseline.toml
+
+[system]
+name = "ground-station-hub"
+target = "qemu-aarch64le"
+assignment = "auto"
+max_priority = 63
+
+[[task]]
+name = "sampler"
+period_ms = 20
+wcet_us = 1800
+deadline_ms = 20
+
+[[task]]
+name = "filter"
+period_ms = 20
+wcet_us = 2500
+deadline_ms = 20
+
+[[task]]
+name = "publisher"
+period_ms = 50
+wcet_us = 4000
+deadline_ms = 50
+
+[[task]]
+name = "uplink"
+period_ms = 100
+wcet_us = 9000
+deadline_ms = 100
+
+[[task]]
+name = "log"
+kind = "background"
+repl_period_ms = 20
+budget_us = 4000

@@ -1,0 +1,32 @@
+# RTScope example: a set that rate-monotonic priorities get wrong.
+#
+# A 3 ms sensor-fusion stage with a tight 1.5 ms deadline, a 5 ms control loop
+# and a 6 ms planner with a 4.5 ms deadline. Rate monotonic ranks the 3 ms task
+# highest and blows the planner's deadline; deadline monotonic and Audsley's
+# OPA find an order that meets every deadline at the same utilisation.
+#
+#   rtscope analyze examples/deadline-pressure.toml
+
+[system]
+name = "sensor-fusion"
+target = "qemu-aarch64le"
+assignment = "auto"
+max_priority = 63
+
+[[task]]
+name = "fusion"
+period_ms = 3
+wcet_us = 357
+deadline_ms = 1.5
+
+[[task]]
+name = "control"
+period_ms = 5
+wcet_us = 1998
+deadline_ms = 5
+
+[[task]]
+name = "planner"
+period_ms = 6
+wcet_us = 2255
+deadline_ms = 4.5

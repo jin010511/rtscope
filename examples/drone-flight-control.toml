@@ -1,0 +1,42 @@
+# RTScope example: quadcopter flight control stack on QNX 8.0 (QEMU aarch64le)
+#
+# This is the task set the demo video walks through: a 500 Hz attitude loop
+# (the rate a quadcopter's inner loop actually runs at), a 100 Hz position
+# loop, a 50 Hz telemetry publisher and a best-effort logger that must never
+# disturb the control loops.
+
+[system]
+name = "drone-flight-control"
+target = "qemu-aarch64le"
+assignment = "auto"
+max_priority = 63
+
+[[task]]
+name = "imu"
+period_ms = 2
+wcet_us = 180
+deadline_ms = 2
+
+[[task]]
+name = "attitude"
+period_ms = 2
+wcet_us = 250
+deadline_ms = 2
+
+[[task]]
+name = "position"
+period_ms = 10
+wcet_us = 620
+deadline_ms = 10
+
+[[task]]
+name = "telemetry"
+period_ms = 20
+wcet_us = 1400
+deadline_ms = 20
+
+[[task]]
+name = "logger"
+kind = "background"
+repl_period_ms = 10
+budget_us = 1500
