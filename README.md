@@ -93,11 +93,14 @@ in CI without a QNX licence, and on a laptop before you touch hardware.
 
 ```sh
 git clone https://github.com/jin010511/rtscope && cd rtscope
-python3 -m pip install -e ".[dev]"        # Python 3.11+, no runtime deps
-python3 -m rtscope analyze examples/drone-flight-control.toml
+python3 -m rtscope analyze examples/drone-flight-control.toml   # no install needed
 python3 -m rtscope run examples/host-baseline.toml
 open rtscope-run/report.html              # xdg-open on Linux
 ```
+
+Python 3.11+ and nothing else: the tool has no runtime dependencies and runs
+straight from the checkout. `python3 -m pip install -e ".[dev]"` is optional — it
+installs the `rtscope` command and pytest, which `make test` uses.
 
 `examples/host-baseline.toml` is the same shape as the drone set at ten times
 the periods: a shared host can stall a thread for milliseconds, so a 2 ms
